@@ -214,6 +214,8 @@ def compare_with_ground_truth(expr, ground_truth, locals, assumptions, trig_rena
     """
 
     gt_formula = ground_truth['formula']
+    if gt_formula == "None": return False
+
     for old, new in trig_rename.items():
         gt_formula = gt_formula.replace(old, new)
 
